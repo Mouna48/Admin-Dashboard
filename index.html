@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus — Admin Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="brand">
+      <div class="brand-icon">⬡</div>
+      <div class="brand-text">
+        <span class="brand-name">Nexus</span>
+        <span class="brand-sub">Admin Panel</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" title="Collapse">‹</button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group">
+      <span class="nav-label">Main</span>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">▦</span>
+        <span class="nav-text">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-page="analytics">
+        <span class="nav-icon">◈</span>
+        <span class="nav-text">Analytics</span>
+        <span class="nav-badge">New</span>
+      </a>
+      <a href="#" class="nav-item" data-page="orders">
+        <span class="nav-icon">◎</span>
+        <span class="nav-text">Orders</span>
+        <span class="nav-count">24</span>
+      </a>
+      <a href="#" class="nav-item" data-page="products">
+        <span class="nav-icon">◫</span>
+        <span class="nav-text">Products</span>
+      </a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">Management</span>
+      <a href="#" class="nav-item" data-page="customers">
+        <span class="nav-icon">◉</span>
+        <span class="nav-text">Customers</span>
+      </a>
+      <a href="#" class="nav-item" data-page="marketing">
+        <span class="nav-icon">◇</span>
+        <span class="nav-text">Marketing</span>
+      </a>
+      <a href="#" class="nav-item" data-page="reports">
+        <span class="nav-icon">▤</span>
+        <span class="nav-text">Reports</span>
+      </a>
+    </div>
+    <div class="nav-group">
+      <span class="nav-label">System</span>
+      <a href="#" class="nav-item" data-page="settings">
+        <span class="nav-icon">◌</span>
+        <span class="nav-text">Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-card">
+      <div class="user-avatar">A</div>
+      <div class="user-info">
+        <span class="user-name">Alex Morgan</span>
+        <span class="user-role">Super Admin</span>
+      </div>
+      <div class="user-status"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main" id="main">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+      <div class="page-title">
+        <h1 id="pageTitle">Dashboard</h1>
+        <div class="breadcrumb">Home <span>›</span> <span id="breadcrumbCurrent">Overview</span></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <!-- Search -->
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" class="search-input" placeholder="Search orders, customers…" id="searchInput">
+        <span class="search-kbd">⌘K</span>
+      </div>
+      <!-- Theme Toggle -->
+      <button class="theme-btn" id="themeToggle" title="Toggle theme">
+        <span class="theme-icon" id="themeIcon">☀</span>
+      </button>
+      <!-- Notifications -->
+      <div class="notif-wrap" id="notifWrap">
+        <button class="icon-btn notif-btn" id="notifBtn">
+          <span>🔔</span>
+          <span class="notif-dot" id="notifDot"></span>
+        </button>
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-header">
+            <span>Notifications</span>
+            <button class="mark-read" id="markRead">Mark all read</button>
+          </div>
+          <div class="notif-list">
+            <div class="notif-item unread">
+              <div class="notif-avatar n-green">O</div>
+              <div class="notif-body">
+                <p><strong>New order #4821</strong> received from James Wilson</p>
+                <span>2 min ago</span>
+              </div>
+            </div>
+            <div class="notif-item unread">
+              <div class="notif-avatar n-blue">S</div>
+              <div class="notif-body">
+                <p><strong>Stock alert:</strong> iPhone 15 Pro is running low</p>
+                <span>18 min ago</span>
+              </div>
+            </div>
+            <div class="notif-item unread">
+              <div class="notif-avatar n-orange">R</div>
+              <div class="notif-body">
+                <p><strong>Refund request</strong> from Emily Chen — Order #4790</p>
+                <span>1 hr ago</span>
+              </div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-avatar n-purple">M</div>
+              <div class="notif-body">
+                <p><strong>Monthly report</strong> is ready to download</p>
+                <span>3 hrs ago</span>
+              </div>
+            </div>
+            <div class="notif-item">
+              <div class="notif-avatar n-green">P</div>
+              <div class="notif-body">
+                <p><strong>Payment confirmed</strong> for order #4788 — $1,240</p>
+                <span>5 hrs ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Avatar -->
+      <div class="topbar-avatar">A</div>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- STATS CARDS -->
+    <section class="stats-grid">
+      <div class="stat-card" style="--i:0">
+        <div class="stat-top">
+          <div class="stat-info">
+            <span class="stat-label">Total Revenue</span>
+            <span class="stat-value">$84,230</span>
+          </div>
+          <div class="stat-icon-wrap si-green">$</div>
+        </div>
+        <div class="stat-bottom">
+          <span class="stat-change up">▲ 12.4%</span>
+          <span class="stat-period">vs last month</span>
+        </div>
+        <div class="stat-spark">
+          <canvas class="spark-canvas" id="spark0" width="100" height="36"></canvas>
+        </div>
+      </div>
+
+      <div class="stat-card" style="--i:1">
+        <div class="stat-top">
+          <div class="stat-info">
+            <span class="stat-label">Total Orders</span>
+            <span class="stat-value">3,842</span>
+          </div>
+          <div class="stat-icon-wrap si-blue">◎</div>
+        </div>
+        <div class="stat-bottom">
+          <span class="stat-change up">▲ 8.1%</span>
+          <span class="stat-period">vs last month</span>
+        </div>
+        <div class="stat-spark">
+          <canvas class="spark-canvas" id="spark1" width="100" height="36"></canvas>
+        </div>
+      </div>
+
+      <div class="stat-card" style="--i:2">
+        <div class="stat-top">
+          <div class="stat-info">
+            <span class="stat-label">New Customers</span>
+            <span class="stat-value">1,294</span>
+          </div>
+          <div class="stat-icon-wrap si-purple">◉</div>
+        </div>
+        <div class="stat-bottom">
+          <span class="stat-change down">▼ 3.2%</span>
+          <span class="stat-period">vs last month</span>
+        </div>
+        <div class="stat-spark">
+          <canvas class="spark-canvas" id="spark2" width="100" height="36"></canvas>
+        </div>
+      </div>
+
+      <div class="stat-card" style="--i:3">
+        <div class="stat-top">
+          <div class="stat-info">
+            <span class="stat-label">Avg. Order Value</span>
+            <span class="stat-value">$219</span>
+          </div>
+          <div class="stat-icon-wrap si-orange">◈</div>
+        </div>
+        <div class="stat-bottom">
+          <span class="stat-change up">▲ 5.7%</span>
+          <span class="stat-period">vs last month</span>
+        </div>
+        <div class="stat-spark">
+          <canvas class="spark-canvas" id="spark3" width="100" height="36"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS ROW -->
+    <section class="charts-row">
+      <!-- Revenue Chart -->
+      <div class="chart-card chart-card--wide">
+        <div class="chart-header">
+          <div>
+            <h3>Revenue Overview</h3>
+            <p>Monthly performance for 2025</p>
+          </div>
+          <div class="chart-controls">
+            <button class="chart-btn active" data-range="monthly">Monthly</button>
+            <button class="chart-btn" data-range="weekly">Weekly</button>
+            <button class="chart-btn" data-range="daily">Daily</button>
+          </div>
+        </div>
+        <div class="chart-canvas-wrap"><canvas id="revenueChart"></canvas></div>
+      </div>
+
+      <!-- Donut Chart -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>Sales by Category</h3>
+            <p>This quarter breakdown</p>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="categoryChart" height="180"></canvas>
+          <div class="donut-center">
+            <strong>$84k</strong>
+            <span>Total</span>
+          </div>
+        </div>
+        <div class="donut-legend">
+          <div class="dl-item"><span class="dl-dot" style="background:#4f9eff"></span>Electronics <strong>38%</strong></div>
+          <div class="dl-item"><span class="dl-dot" style="background:#a78bfa"></span>Clothing <strong>27%</strong></div>
+          <div class="dl-item"><span class="dl-dot" style="background:#34d399"></span>Home & Garden <strong>21%</strong></div>
+          <div class="dl-item"><span class="dl-dot" style="background:#fb923c"></span>Other <strong>14%</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDERS + ACTIVITY ROW -->
+    <section class="bottom-row">
+
+      <!-- Orders Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <div>
+            <h3>Recent Orders</h3>
+            <p>Latest 8 transactions</p>
+          </div>
+          <div class="table-actions">
+            <div class="filter-wrap">
+              <select class="filter-select" id="statusFilter">
+                <option value="all">All Status</option>
+                <option value="completed">Completed</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="refunded">Refunded</option>
+              </select>
+            </div>
+            <button class="export-btn">↑ Export</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="ordersTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-col="id">Order ID <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="customer">Customer <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="product">Product <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="date">Date <span class="sort-icon">↕</span></th>
+                <th class="sortable" data-col="amount">Amount <span class="sort-icon">↕</span></th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="ordersBody">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right column -->
+      <div class="right-col">
+
+        <!-- Activity Feed -->
+        <div class="activity-card">
+          <div class="card-header">
+            <h3>Live Activity</h3>
+            <span class="live-dot">● LIVE</span>
+          </div>
+          <div class="activity-list" id="activityList">
+            <div class="activity-item">
+              <div class="act-line"></div>
+              <div class="act-dot dot-green"></div>
+              <div class="act-body">
+                <p><strong>Order #4821</strong> placed by James W.</p>
+                <span>Just now</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-line"></div>
+              <div class="act-dot dot-blue"></div>
+              <div class="act-body">
+                <p><strong>Emily Chen</strong> registered as new customer</p>
+                <span>4 min ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-line"></div>
+              <div class="act-dot dot-orange"></div>
+              <div class="act-body">
+                <p>Refund issued for <strong>Order #4790</strong></p>
+                <span>22 min ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-line"></div>
+              <div class="act-dot dot-green"></div>
+              <div class="act-body">
+                <p><strong>Payment confirmed</strong> — Order #4788 · $1,240</p>
+                <span>1 hr ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-line"></div>
+              <div class="act-dot dot-purple"></div>
+              <div class="act-body">
+                <p><strong>Flash Sale</strong> campaign went live</p>
+                <span>2 hrs ago</span>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-line"></div>
+              <div class="act-dot dot-blue"></div>
+              <div class="act-body">
+                <p>Product <strong>Sony WH-1000XM5</strong> restocked</p>
+                <span>3 hrs ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Customers -->
+        <div class="customers-card">
+          <div class="card-header">
+            <h3>Top Customers</h3>
+            <a href="#" class="view-all">View all →</a>
+          </div>
+          <div class="customers-list">
+            <div class="cust-item">
+              <div class="cust-avatar ca-1">J</div>
+              <div class="cust-info">
+                <strong>James Wilson</strong>
+                <span>32 orders</span>
+              </div>
+              <span class="cust-value">$8,420</span>
+            </div>
+            <div class="cust-item">
+              <div class="cust-avatar ca-2">S</div>
+              <div class="cust-info">
+                <strong>Sarah Parker</strong>
+                <span>28 orders</span>
+              </div>
+              <span class="cust-value">$6,890</span>
+            </div>
+            <div class="cust-item">
+              <div class="cust-avatar ca-3">M</div>
+              <div class="cust-info">
+                <strong>Michael Torres</strong>
+                <span>21 orders</span>
+              </div>
+              <span class="cust-value">$5,340</span>
+            </div>
+            <div class="cust-item">
+              <div class="cust-avatar ca-4">A</div>
+              <div class="cust-info">
+                <strong>Aisha Patel</strong>
+                <span>19 orders</span>
+              </div>
+              <span class="cust-value">$4,210</span>
+            </div>
+            <div class="cust-item">
+              <div class="cust-avatar ca-5">R</div>
+              <div class="cust-info">
+                <strong>Ryan Kim</strong>
+                <span>17 orders</span>
+              </div>
+              <span class="cust-value">$3,780</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- USERS TABLE -->
+    <section class="users-section">
+      <div class="table-card">
+        <div class="table-header">
+          <div>
+            <h3>Customer Directory</h3>
+            <p>All registered users</p>
+          </div>
+          <div class="table-actions">
+            <input type="text" class="search-table" placeholder="Search users…" id="userSearch">
+            <button class="add-btn" id="addUserBtn">+ Add User</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Location</th>
+                <th>Spent</th>
+                <th>Orders</th>
+                <th>Joined</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody">
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="usersCount">Showing 8 of 1,294 users</span>
+          <div class="pagination">
+            <button class="page-btn" id="prevPage">‹</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span>…</span>
+            <button class="page-btn">48</button>
+            <button class="page-btn" id="nextPage">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
